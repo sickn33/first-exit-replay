@@ -1,0 +1,49 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{booktabs,amsmath,hyperref}
+\hypersetup{hidelinks,pdfauthor={Niccolò Lucioli},pdftitle={Correction to the first-exit witness records for Cases 179 and 318}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}
+\begin{document}
+{\Large\bfseries Correction to the first-exit witness records for Cases 179 and 318\par}
+Niccolò Lucioli \quad \href{https://orcid.org/0009-0002-6012-442X}{ORCID 0009-0002-6012-442X}\hfill 2 December 2026
+
+This correction applies to two version 1.0.0 deposits: \emph{Computer-Assisted Barrier Certificates for Certified Non-Reachability in Low-Thrust Orbital Escape} [1] and \emph{Transferring Low-Thrust Reachability Bounds and Trajectory Feasibility Across Spacecraft Designs} [2]. The benchmark specifies terminal energy at the \emph{first outward crossing} of the adopted Earth sphere. A trajectory reaching the requested energy on a later passage cannot serve as that first-exit witness.
+
+\section*{Two replacement controls}
+On each original steering export, 192-bit polar Taylor propagation from launch detects a short excursion beyond the sphere at an intermediate apogee. Both original flights have negative $C_3$ at their first exit. Table 1 gives the state observed after replacing the control. The clearance column is $R-r_{\rm peak}$ at the preceding critical apogee. Positive values indicate an interior passage.
+
+\begin{center}\small
+\begin{tabular}{llrrr}\toprule
+Case & Command & Clearance (m) & First exit (day) & $C_3$ (km$^2$/s$^2$)\\\midrule
+179 & Original & $-0.050268$ & 310.98079989 & $-0.737940$\\
+179 & Interior, with terminal hold & $+4999.87881$ & 329.94368054 & $+3.02064400000048$\\
+318 & Original & $-0.039045$ & 208.70055318 & $-0.727297$\\
+318 & Refitted & $+50.00025$ & 228.67522865 & $+2.559999998244$\\\bottomrule
+\end{tabular}
+\end{center}
+{\small Table 1. Prescribed targets are 3.020644 and 2.56 km$^2$/s$^2$ respectively. Both replacements satisfy the published $10^{-6}$ km$^2$/s$^2$ numerical energy gate. Each replay records one outward sphere crossing and zero downward Earth-surface crossings.}
+
+\textbf{Case 179.} The archived 5 km interior variant stops 0.000632 m inside the sphere. Holding the final throttle and steering components in the rotating radial/transverse frame for an additional $10^{-8}$ rad defines the complete command. The first exit occurs $0.3421\,\mu\mathrm{s}$ into that hold, with outward radial speed 1.848020 km/s and 37.232531 kg above source dry mass.
+
+\textbf{Case 318.} Four small steering rotations and a fitted terminal longitude move the preceding apogee inside the sphere. The first exit occurs with outward radial speed 1.715088 km/s and 292.179144 kg above dry mass. The energy lies $1.76\,10^{-9}$ km$^2$/s$^2$ below the exact target. Two no-reset equinoctial replays agree on the passage and recover the 50 m clearance within 0.3 mm.
+
+{\raggedright\textbf{Identifying the evidence.} The original hashes begin with \texttt{46c203014a6c} (179) and \texttt{693708e4b717} (318). The corrected 179 uses \texttt{interior179.mat} with the terminal hold recorded in \path{transition-extension.json}. The base file hash begins with \texttt{a726f9ce797e}. For 318, the supplement includes the fitted command and rotation angles. The manifest supplies full digests for every file. The accompanying paper \emph{First-Exit Verification of Low-Thrust Spirals Near a Grazing Boundary} gives the precision and event comparisons.\par}
+
+\newpage
+\section*{How to read the earlier claims}
+\textbf{Barrier paper [1], abstract and Sections 5--6.} The campaign inventory has 137 positive case labels: 135 retain their previously reported evidence and two now use the replacement flights in Table 1. The original PMP classification comprised 118 regular/positive-primer and 19 zero-orbital-primer cases. Both replacements belong to case IDs from the latter group. Their steering, event and mass records establish numerical physical feasibility. Neither replacement has a new state--costate trajectory satisfying the PMP checks. Accordingly, the evidence for the current set is 118 regular/positive-primer and 17 zero-primer classifications carried forward, plus two replacement controls with unverified PMP status. This accounting does not entail 135 fresh first-exit or optimality checks.
+
+The original replay error plots, costate histories, per-node barrier comparisons and the Case 318 tangency illustration describe the historical controls. Use Table 1 for the two current physical witnesses. Case 240's separate terminal-radius experiment in the accompanying paper supplies no new complete crossing. The 160 scalar exclusions and 23 electric exclusions rely on their previously released arguments and certificates. The two positive-control substitutions do not enter those proofs.
+
+\textbf{Transfer paper [2], Sections 3--4.} The counterexample in Table 1 and the corrected source flight for the thrust bracket use the extended Case 179. Replacing the flights preserves both hardware configurations and benchmark targets. We rebuilt all nine reference bounds' comparisons with all 137 case labels from the published vehicle and target inputs. All 1,233 predicate records agree with their archived counterparts, including the 18 involving the two updated IDs. Of the 229 comparisons with a target above the reference bound, the budget-only screen flags 226, the budget-plus-initial-acceleration screen flags one (reference 309, witness 179), and the full endpoint rule flags zero. These predicates use the target and hardware. Their interpretation as comparisons against reachable cases also uses the physical evidence for each case.
+
+We separately recalculated the 14 thrust-sizing rows for the seven 1.738 km/s candidates on two receiver mass models, substituting the corrected mass at first exit for Case 179. Its peak thrust changes from 1.82191332 to 1.82191575 N (seven-unit receiver) and from 1.91287565 to 1.91287821 N (eight-unit receiver). It still gives the smallest requirement in both sets. On the 1.913 N receiver the remaining mass above dry mass is 0.02156869 kg. That 21.57 g supports the numerical upper endpoint of the published bracket in the stated model. The lower-end exclusion uses the independent barrier evidence in [1]. The other twelve sizing rows use their archived flight masses.
+
+\textbf{Reproduction.} The supplement provides the frozen inputs, corrected commands, event records, per-case inventory and exact pairwise comparison. Running \texttt{audit.py} rebuilds the case inventory, predicates and sizing rows. Forward propagation and the 318 fit are separately executable. The calculations in this correction reuse the archived certified speed bounds.
+
+{\small [1] N. Lucioli (2026), barrier reproduction artifact, v1.0.0.
+\href{https://doi.org/10.5281/zenodo.24650146}{doi:10.5281/zenodo.24650146}.\par
+[2] N. Lucioli (2026), propulsion-transfer reproduction artifact, v1.0.0.
+\href{https://doi.org/10.5281/zenodo.24650147}{doi:10.5281/zenodo.24650147}.\par
+AI tools assisted with the numerical checks, reproducibility code and preparation of this correction.}
+\end{document}

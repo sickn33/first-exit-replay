@@ -1,0 +1,128 @@
+[
+  {
+    "command_offset_m": -500,
+    "step_rad": 0.02,
+    "inward_m": -500.05111874778606,
+    "first_angle": 4612.72109893876,
+    "turn": 734,
+    "first_days": 310.96994003391444,
+    "terminal_m": -595.6585882026308
+  },
+  {
+    "command_offset_m": -500,
+    "step_rad": 0.01,
+    "inward_m": -500.0509811438193,
+    "first_angle": 4612.72109893881,
+    "turn": 734,
+    "first_days": 310.96994003542756,
+    "terminal_m": -595.656015046023
+  },
+  {
+    "command_offset_m": -50,
+    "step_rad": 0.02,
+    "inward_m": -50.05092513092118,
+    "first_angle": 4612.7213456980635,
+    "turn": 734,
+    "first_days": 310.9774387693113,
+    "terminal_m": -54.93363127795695
+  },
+  {
+    "command_offset_m": -50,
+    "step_rad": 0.01,
+    "inward_m": -50.050788648734155,
+    "first_angle": 4612.721345698219,
+    "turn": 734,
+    "first_days": 310.9774387740284,
+    "terminal_m": -54.93104484705438
+  },
+  {
+    "command_offset_m": -5,
+    "step_rad": 0.02,
+    "inward_m": -5.0509554651990785,
+    "first_angle": 4612.7214236814525,
+    "turn": 734,
+    "first_days": 310.97980729588846,
+    "terminal_m": -5.705348548875435
+  },
+  {
+    "command_offset_m": -5,
+    "step_rad": 0.01,
+    "inward_m": -5.0508197308607325,
+    "first_angle": 4612.721423681941,
+    "turn": 734,
+    "first_days": 310.9798073107106,
+    "terminal_m": -5.702785675172066
+  },
+  {
+    "command_offset_m": 0,
+    "step_rad": 0.02,
+    "inward_m": -0.05095964376397829,
+    "first_angle": 4612.721456350769,
+    "turn": 734,
+    "first_days": 310.98079916250106,
+    "terminal_m": -0.2909198184740376
+  },
+  {
+    "command_offset_m": 0,
+    "step_rad": 0.01,
+    "inward_m": -0.05082241373056053,
+    "first_angle": 4612.7214563556845,
+    "turn": 734,
+    "first_days": 310.9807993117251,
+    "terminal_m": -0.2883520837613105
+  },
+  {
+    "command_offset_m": 5,
+    "step_rad": 0.02,
+    "inward_m": 4.949035759470699,
+    "first_angle": 4616.489742361064,
+    "turn": 734,
+    "first_days": 329.94198566009226,
+    "terminal_m": 5.112631094754221
+  },
+  {
+    "command_offset_m": 5,
+    "step_rad": 0.01,
+    "inward_m": 4.9491729895040155,
+    "first_angle": 4616.489742361063,
+    "turn": 734,
+    "first_days": 329.9419856600783,
+    "terminal_m": 5.115228743370693
+  },
+  {
+    "command_offset_m": 50,
+    "step_rad": 0.02,
+    "inward_m": 49.948993381527906,
+    "first_angle": 4616.489721431809,
+    "turn": 734,
+    "first_days": 329.94200096429535,
+    "terminal_m": 53.264754779898254
+  },
+  {
+    "command_offset_m": 50,
+    "step_rad": 0.01,
+    "inward_m": 49.9491302376367,
+    "first_angle": 4616.489721431808,
+    "turn": 734,
+    "first_days": 329.94200096429734,
+    "terminal_m": 53.26732531903946
+  },
+  {
+    "command_offset_m": 500,
+    "step_rad": 0.02,
+    "inward_m": 499.9479746387172,
+    "first_angle": 4616.489512158551,
+    "turn": 734,
+    "first_days": 329.94215397011277,
+    "terminal_m": 486.37551857308017
+  },
+  {
+    "command_offset_m": 500,
+    "step_rad": 0.01,
+    "inward_m": 499.9481107469941,
+    "first_angle": 4616.4895121585505,
+    "turn": 734,
+    "first_days": 329.9421539701075,
+    "terminal_m": 486.37809322538317
+  }
+]

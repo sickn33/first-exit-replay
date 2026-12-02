@@ -1,0 +1,108 @@
+{
+  "case": "179",
+  "solver": "heyoka polar Taylor",
+  "bits": 128,
+  "tolerance": 1e-23,
+  "heyoka": "7.14.0",
+  "input_sha256": "46c203014a6c8298a46da00450ff8f2e6e88427ccbed32a195a3d753b6a064d2",
+  "rows": [
+    {
+      "command_offset_m": -500,
+      "apex": {
+        "inward_m": -500.0504272466643,
+        "angle": 4612.721460508974
+      },
+      "first_exit": {
+        "angle": 4612.7210989390105,
+        "turn": 734,
+        "days": 310.9699397804242
+      },
+      "final_radius_minus_soi_m": -595.6602994514635,
+      "final_radial_velocity": 0.23747885633797336
+    },
+    {
+      "command_offset_m": -50,
+      "apex": {
+        "inward_m": -50.05023418620232,
+        "angle": 4612.721460050021
+      },
+      "first_exit": {
+        "angle": 4612.721345698853,
+        "turn": 734,
+        "days": 310.977438618322
+      },
+      "final_radius_minus_soi_m": -54.93532876556917,
+      "final_radial_velocity": 0.23747284858883608
+    },
+    {
+      "command_offset_m": -5,
+      "apex": {
+        "inward_m": -5.050264385247598,
+        "angle": 4612.721460004126
+      },
+      "first_exit": {
+        "angle": 4612.721423683939,
+        "turn": 734,
+        "days": 310.9798071750215
+      },
+      "final_radius_minus_soi_m": -5.707075194696997,
+      "final_radial_velocity": 0.2374722472216326
+    },
+    {
+      "command_offset_m": 0,
+      "apex": {
+        "inward_m": -0.05026829586294198,
+        "angle": 4612.721459999025
+      },
+      "first_exit": {
+        "angle": 4612.7214563756015,
+        "turn": 734,
+        "days": 310.9807998908312
+      },
+      "final_radius_minus_soi_m": -0.2926342027887118,
+      "final_radial_velocity": 0.23747218039634227
+    },
+    {
+      "command_offset_m": 5,
+      "apex": {
+        "inward_m": 4.949727669185329,
+        "angle": 4612.721459993397
+      },
+      "first_exit": {
+        "angle": 4616.489742361064,
+        "turn": 734,
+        "days": 329.9419856566695
+      },
+      "final_radius_minus_soi_m": 5.1109364442008856,
+      "final_radial_velocity": 0.23747211356972234
+    },
+    {
+      "command_offset_m": 50,
+      "apex": {
+        "inward_m": 49.94968534270221,
+        "angle": 4612.721459942742
+      },
+      "first_exit": {
+        "angle": 4616.48972143181,
+        "turn": 734,
+        "days": 329.9420009291125
+      },
+      "final_radius_minus_soi_m": 53.263048105959264,
+      "final_radial_velocity": 0.2374715120708912
+    },
+    {
+      "command_offset_m": 500,
+      "apex": {
+        "inward_m": 499.94866549442986,
+        "angle": 4612.721459436191
+      },
+      "first_exit": {
+        "angle": 4616.489512158552,
+        "turn": 734,
+        "days": 329.9421536503722
+      },
+      "final_radius_minus_soi_m": 486.37381073730796,
+      "final_radial_velocity": 0.23746549115898782
+    }
+  ]
+}

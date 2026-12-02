@@ -1,0 +1,87 @@
+{
+  "base": "inputs/case318.mat",
+  "base_sha256": "693708e4b7179247b34f87d594870d28eaf0ef68a39eb367e9c40e71fadb63a9",
+  "windows": [
+    [
+      4619,
+      4687
+    ],
+    [
+      4695,
+      4709
+    ],
+    [
+      4714,
+      4739
+    ],
+    [
+      4749,
+      4770
+    ]
+  ],
+  "rotations_rad": [
+    1.1397492281931805e-07,
+    -1.248989872982965e-05,
+    1.014220830714705e-05,
+    1.1175257847521677e-05
+  ],
+  "terminal_increment_rad": -2.398320471934713e-05,
+  "ref": {
+    "case": "318-interior",
+    "solver": "heyoka polar Taylor",
+    "bits": 192,
+    "tolerance": 1e-27,
+    "heyoka": "7.14.0",
+    "input_sha256": "03deed14c2dbefbe7714d257132a7a41ecd6387f5cd3ed699e28b89c9f2c0a78",
+    "rows": [
+      {
+        "command_offset_m": 0,
+        "profile": null,
+        "earth_inward_events": [],
+        "apex": {
+          "time_s": 18031740.023215722,
+          "inward_m": 50.00025051128129,
+          "angle": 3886.606068532952
+        },
+        "first_exit": {
+          "angle": 3890.371143605502,
+          "turn": 619,
+          "days": 228.6752286461199
+        },
+        "native_outward_events": [
+          {
+            "angle": 3890.371143605502,
+            "days": 228.6752286461199,
+            "mass_kg": 2320.1791439514823,
+            "radial_km_s": 1.7150883136355504,
+            "c3_km2_s2": 2.5599999982441215
+          }
+        ],
+        "final_radius_minus_soi_m": 1.001217838306739,
+        "final_radial_velocity": 0.22032767825359656
+      }
+    ]
+  },
+  "equinoctial": [
+    {
+      "command_offset_m": 0,
+      "profile": null,
+      "step_rad": 0.02,
+      "inward_m": 50.00001044219741,
+      "first_angle": 3890.3711436055028,
+      "turn": 619,
+      "first_days": 228.67522864676866,
+      "terminal_m": 0.9993253691298776
+    },
+    {
+      "command_offset_m": 0,
+      "profile": null,
+      "step_rad": 0.01,
+      "inward_m": 50.00009532307124,
+      "first_angle": 3890.371143605502,
+      "turn": 619,
+      "first_days": 228.67522864679512,
+      "terminal_m": 1.0021653203666858
+    }
+  ]
+}

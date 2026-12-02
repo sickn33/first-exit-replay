@@ -1,0 +1,73 @@
+{
+  "case": "179",
+  "solver": "heyoka polar Taylor",
+  "bits": 192,
+  "tolerance": 5e-19,
+  "heyoka": "7.14.0",
+  "input_sha256": "46c203014a6c8298a46da00450ff8f2e6e88427ccbed32a195a3d753b6a064d2",
+  "rows": [
+    {
+      "command_offset_m": -500,
+      "apex": {
+        "inward_m": -500.0504226027311,
+        "angle": 4612.721460508974
+      },
+      "final_radius_minus_soi_m": -595.6602713310127,
+      "final_radial_velocity": 0.2374788563379743
+    },
+    {
+      "command_offset_m": -50,
+      "apex": {
+        "inward_m": -50.05022954227468,
+        "angle": 4612.721460050021
+      },
+      "final_radius_minus_soi_m": -54.935300653131776,
+      "final_radial_velocity": 0.23747284858883702
+    },
+    {
+      "command_offset_m": -5,
+      "apex": {
+        "inward_m": -5.050259741320511,
+        "angle": 4612.721460004126
+      },
+      "final_radius_minus_soi_m": -5.70704708306078,
+      "final_radial_velocity": 0.23747224722163354
+    },
+    {
+      "command_offset_m": 0,
+      "apex": {
+        "inward_m": -0.05026365193591695,
+        "angle": 4612.721459999025
+      },
+      "final_radius_minus_soi_m": -0.29260609124151254,
+      "final_radial_velocity": 0.2374721803963432
+    },
+    {
+      "command_offset_m": 5,
+      "apex": {
+        "inward_m": 4.949732313112297,
+        "angle": 4612.721459993397
+      },
+      "final_radius_minus_soi_m": 5.110964555659067,
+      "final_radial_velocity": 0.23747211356972328
+    },
+    {
+      "command_offset_m": 50,
+      "apex": {
+        "inward_m": 49.94968998662867,
+        "angle": 4612.721459942742
+      },
+      "final_radius_minus_soi_m": 53.263076216616305,
+      "final_radial_velocity": 0.23747151207089215
+    },
+    {
+      "command_offset_m": 500,
+      "apex": {
+        "inward_m": 499.94867013835125,
+        "angle": 4612.721459436191
+      },
+      "final_radius_minus_soi_m": 486.3738388399553,
+      "final_radial_velocity": 0.23746549115898877
+    }
+  ]
+}

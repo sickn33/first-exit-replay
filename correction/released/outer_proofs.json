@@ -1,0 +1,50 @@
+[
+  {
+    "case": 167,
+    "bound_mm_s": 1362415,
+    "cover_boxes": 3248,
+    "type": "direction"
+  },
+  {
+    "case": 244,
+    "bound_mm_s": 739803,
+    "cover_boxes": 3192,
+    "type": "direction"
+  },
+  {
+    "case": 256,
+    "bound_mm_s": 1193674,
+    "cover_boxes": 1930,
+    "type": "anisotropic"
+  },
+  {
+    "case": 267,
+    "bound_mm_s": 1322669,
+    "cover_boxes": 3248,
+    "type": "direction"
+  },
+  {
+    "case": 278,
+    "bound_mm_s": 1568429,
+    "cover_boxes": 2294,
+    "type": "anisotropic"
+  },
+  {
+    "case": 288,
+    "bound_mm_s": 1573486,
+    "cover_boxes": 3290,
+    "type": "direction"
+  },
+  {
+    "case": 299,
+    "bound_mm_s": 1655593,
+    "cover_boxes": 3314,
+    "type": "direction"
+  },
+  {
+    "case": 309,
+    "bound_mm_s": 1721251,
+    "cover_boxes": 3324,
+    "type": "direction"
+  }
+]

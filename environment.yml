@@ -1,0 +1,9 @@
+name: apophis-first-exit
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy=2.5.5
+  - matplotlib
+  - scipy=1.18.1
+  - heyoka.py=7.14.0

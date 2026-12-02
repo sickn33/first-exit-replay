@@ -1,0 +1,20 @@
+[
+  {
+    "command_offset_m": 0,
+    "step_rad": 0.02,
+    "inward_m": -0.03928443409378639,
+    "first_angle": 3886.606063677441,
+    "turn": 618,
+    "first_days": 208.70055280280093,
+    "terminal_m": -0.16684236763407512
+  },
+  {
+    "command_offset_m": 0,
+    "step_rad": 0.01,
+    "inward_m": -0.03919974035376117,
+    "first_angle": 3886.606063682751,
+    "turn": 618,
+    "first_days": 208.70055295748023,
+    "terminal_m": -0.16399493792133057
+  }
+]

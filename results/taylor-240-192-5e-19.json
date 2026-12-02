@@ -1,0 +1,19 @@
+{
+  "case": "240",
+  "solver": "heyoka polar Taylor",
+  "bits": 192,
+  "tolerance": 5e-19,
+  "heyoka": "7.14.0",
+  "input_sha256": "b32a4e18a54e25e8a5e314f690bf3cfc7e9b59ffc00672035491b46b5b09882b",
+  "rows": [
+    {
+      "command_offset_m": 0,
+      "apex": {
+        "inward_m": 43252697.483943775,
+        "angle": 20243.714361041577
+      },
+      "final_radius_minus_soi_m": -22.95224036733694,
+      "final_radial_velocity": 0.06783067903759532
+    }
+  ]
+}

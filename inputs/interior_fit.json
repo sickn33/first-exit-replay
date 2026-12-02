@@ -1,0 +1,183 @@
+{
+  "fit_step": 0.002,
+  "windows_zero_based_half_open": [
+    [
+      5550,
+      5618
+    ],
+    [
+      5626,
+      5640
+    ],
+    [
+      5645,
+      5670
+    ],
+    [
+      5680,
+      5701
+    ]
+  ],
+  "angles_rad": [
+    2.3397501120831256e-05,
+    -0.0011518615346220336,
+    0.0008729211403497238,
+    0.0006441225710152389
+  ],
+  "terminal_longitude_increment_rad": -0.0023233365896113615,
+  "original_contact_node": 5625,
+  "requested_clearance_km": 5.0,
+  "fit_residual_scaled": [
+    -2.5489210742080104e-10,
+    -5.827602373358331e-07,
+    -1.369571123177593e-07,
+    146.5847738404261
+  ],
+  "newton_checks": 5,
+  "no_reset_runs": [
+    {
+      "case": "source_179",
+      "max_step_rad": 0.005,
+      "rated_thrust_N": 1.2,
+      "dry_margin_kg": 37.23253103974548,
+      "initial_throttle": 1.0,
+      "final_throttle": 1.0,
+      "flight_days": 329.94368054048255,
+      "outbound_speed_km_s": 1.8480202427162258,
+      "radius_km": -3.378588466119936e-06,
+      "C3_km2_s2": -4.8121506779352785e-12,
+      "max_node_position_km": 1.738370838835176e-06,
+      "terminal_velocity_km_s": 7.276486087510549e-13,
+      "time_s": 3.627669021332147e-07,
+      "final_mass_error_kg": -1.5139001163788635e-11
+    },
+    {
+      "case": "source_179",
+      "max_step_rad": 0.002,
+      "rated_thrust_N": 1.2,
+      "dry_margin_kg": 37.23253103973434,
+      "initial_throttle": 1.0,
+      "final_throttle": 1.0,
+      "flight_days": 329.9436805404858,
+      "outbound_speed_km_s": 1.8480202427168766,
+      "radius_km": -5.816384659453888e-07,
+      "C3_km2_s2": -1.3669065879184927e-12,
+      "max_node_position_km": 1.0586683979934146e-06,
+      "terminal_velocity_km_s": 6.050823034660556e-13,
+      "time_s": 6.394535224043107e-07,
+      "final_mass_error_kg": -2.6222912730133885e-11
+    },
+    {
+      "case": "source_179",
+      "max_step_rad": 0.001,
+      "rated_thrust_N": 1.2,
+      "dry_margin_kg": 37.23253103976049,
+      "initial_throttle": 1.0,
+      "final_throttle": 1.0,
+      "flight_days": 329.9436805404784,
+      "outbound_speed_km_s": 1.8480202427166665,
+      "radius_km": -1.6402167347280283e-06,
+      "C3_km2_s2": -2.353672812205332e-12,
+      "max_node_position_km": 0.0,
+      "terminal_velocity_km_s": 0.0,
+      "time_s": 0.0,
+      "final_mass_error_kg": 0.0
+    },
+    {
+      "case": "receiver_7",
+      "max_step_rad": 0.005,
+      "rated_thrust_N": 1.822,
+      "dry_margin_kg": 57.08374006865074,
+      "initial_throttle": 0.8315883666886806,
+      "final_throttle": 0.9999537605188523,
+      "flight_days": 329.9436805404836,
+      "outbound_speed_km_s": 1.848020242716039,
+      "radius_km": -4.055016614557872e-06,
+      "C3_km2_s2": -5.865086194489777e-12,
+      "max_node_position_km": 2.414696300676205e-06,
+      "terminal_velocity_km_s": 9.971433914177393e-13,
+      "time_s": 4.549957755569134e-07,
+      "final_mass_error_kg": -2.0138946066339258e-11
+    },
+    {
+      "case": "receiver_7",
+      "max_step_rad": 0.002,
+      "rated_thrust_N": 1.822,
+      "dry_margin_kg": 57.08374006863846,
+      "initial_throttle": 0.8315883666886806,
+      "final_throttle": 0.9999537605188549,
+      "flight_days": 329.94368054048687,
+      "outbound_speed_km_s": 1.8480202427166743,
+      "radius_km": -1.3048070889851714e-06,
+      "C3_km2_s2": -2.5019986082952528e-12,
+      "max_node_position_km": 3.3544270961196873e-07,
+      "terminal_velocity_km_s": 3.576998840078606e-13,
+      "time_s": 7.316823958280093e-07,
+      "final_mass_error_kg": -3.2427116547495416e-11
+    },
+    {
+      "case": "receiver_7",
+      "max_step_rad": 0.001,
+      "rated_thrust_N": 1.822,
+      "dry_margin_kg": 57.08374006866711,
+      "initial_throttle": 0.8315883666886806,
+      "final_throttle": 0.999953760518849,
+      "flight_days": 329.94368054047936,
+      "outbound_speed_km_s": 1.8480202427164707,
+      "radius_km": -2.341323853755739e-06,
+      "C3_km2_s2": -3.454125874213787e-12,
+      "max_node_position_km": 7.010890061782011e-07,
+      "terminal_velocity_km_s": 2.82485992523267e-13,
+      "time_s": 8.608028186211875e-08,
+      "final_mass_error_kg": -3.754718758131048e-12
+    },
+    {
+      "case": "receiver_8",
+      "max_step_rad": 0.005,
+      "rated_thrust_N": 1.913,
+      "dry_margin_kg": 0.021568691364109327,
+      "initial_throttle": 0.83157387420556,
+      "final_throttle": 0.9999363338525159,
+      "flight_days": 329.9436805404841,
+      "outbound_speed_km_s": 1.8480202427159524,
+      "radius_km": -4.358455775673064e-06,
+      "C3_km2_s2": -6.347367076386945e-12,
+      "max_node_position_km": 2.718244027977148e-06,
+      "terminal_velocity_km_s": 1.120080032932061e-12,
+      "time_s": 4.918873249263928e-07,
+      "final_mass_error_kg": -2.2936319510336034e-11
+    },
+    {
+      "case": "receiver_8",
+      "max_step_rad": 0.002,
+      "rated_thrust_N": 1.913,
+      "dry_margin_kg": 0.0215686913513764,
+      "initial_throttle": 0.83157387420556,
+      "final_throttle": 0.9999363338525185,
+      "flight_days": 329.94368054048726,
+      "outbound_speed_km_s": 1.8480202427165888,
+      "radius_km": -1.6114246023732902e-06,
+      "C3_km2_s2": -2.9820590441431705e-12,
+      "max_node_position_km": 2.4854420860251226e-07,
+      "terminal_velocity_km_s": 2.7963483920122164e-13,
+      "time_s": 7.685739451974888e-07,
+      "final_mass_error_kg": -3.583799923490005e-11
+    },
+    {
+      "case": "receiver_8",
+      "max_step_rad": 0.001,
+      "rated_thrust_N": 1.913,
+      "dry_margin_kg": 0.021568691381389726,
+      "initial_throttle": 0.83157387420556,
+      "final_throttle": 0.9999363338525126,
+      "flight_days": 329.9436805404798,
+      "outbound_speed_km_s": 1.8480202427163877,
+      "radius_km": -2.6378454246298588e-06,
+      "C3_km2_s2": -3.9190872769268026e-12,
+      "max_node_position_km": 9.97509169775136e-07,
+      "terminal_velocity_km_s": 4.020245040750314e-13,
+      "time_s": 1.229718312315982e-07,
+      "final_mass_error_kg": -5.7340798775840085e-12
+    }
+  ]
+}

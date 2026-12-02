@@ -1,0 +1,70 @@
+{
+  "campaign_sha256": "fba2992ee6a7373af248bd88f627debb96690ef71da6cf63eeae1d440d9f384c",
+  "subset_counts": {
+    "historical_regular": 115,
+    "original_normal_PMP_with_zero_orbital_primer": 19,
+    "original_normal_PMP_with_positive_primer": 3
+  },
+  "historical_rows": 135,
+  "replayed_replacements": {
+    "179": {
+      "nominal_sha256": "46c203014a6c8298a46da00450ff8f2e6e88427ccbed32a195a3d753b6a064d2",
+      "corrected_base_sha256": "a726f9ce797eb38abec67dab9774af6fb544ebdfa818bfbf6872bb1292d8ffa3",
+      "terminal_hold_rad": 1e-08,
+      "original_crossing": {
+        "angle": 4612.7214563756015,
+        "days": 310.98079989083135,
+        "mass_kg": 1339.060362689896,
+        "radial_km_s": 1.0576357043697122e-05,
+        "c3_km2_s2": -0.7379399932019021
+      },
+      "corrected_crossing": {
+        "segment_origin_rad": 4616.4874213498515,
+        "offset_rad": 2.5300019504643046e-13,
+        "seconds_since_segment_start": 3.420929010364697e-07,
+        "angle": 4616.4874213498515,
+        "days": 329.94368054048635,
+        "mass_kg": 1272.2325310397325,
+        "radial_km_s": 1.8480202427172883,
+        "c3_km2_s2": 3.0206440000004777
+      },
+      "apogee_clearance_m": 4999.878809990522,
+      "dry_margin_kg": 37.23253103973252
+    },
+    "318": {
+      "nominal_sha256": "693708e4b7179247b34f87d594870d28eaf0ef68a39eb367e9c40e71fadb63a9",
+      "corrected_base_sha256": "03deed14c2dbefbe7714d257132a7a41ecd6387f5cd3ed699e28b89c9f2c0a78",
+      "terminal_hold_rad": 0,
+      "original_crossing": {
+        "angle": 3886.6060636924944,
+        "days": 208.70055318045434,
+        "mass_kg": 2399.476875882883,
+        "radial_km_s": 6.320065400545443e-06,
+        "c3_km2_s2": -0.7272973984873071
+      },
+      "corrected_crossing": {
+        "angle": 3890.371143605502,
+        "days": 228.6752286461199,
+        "mass_kg": 2320.1791439514823,
+        "radial_km_s": 1.7150883136355504,
+        "c3_km2_s2": 2.5599999982441215
+      },
+      "apogee_clearance_m": 50.00025051128129,
+      "dry_margin_kg": 292.1791439514823
+    }
+  },
+  "pair_count": 1233,
+  "pairs_with_a_changed_witness": 18,
+  "targets_above_bound": 229,
+  "counts": {
+    "budget_only": 226,
+    "wet_and_budget": 1,
+    "endpoint_rule": 0
+  },
+  "wet_and_budget_pairs": [
+    [
+      309,
+      179
+    ]
+  ]
+}

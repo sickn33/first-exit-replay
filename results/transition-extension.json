@@ -1,0 +1,65 @@
+{
+  "case": "interior",
+  "solver": "heyoka polar Taylor",
+  "bits": 192,
+  "tolerance": 1e-27,
+  "heyoka": "7.14.0",
+  "rows": [
+    {
+      "command_offset_m": 0,
+      "profile": null,
+      "earth_inward_events": [],
+      "apex": {
+        "time_s": 26868747.46862748,
+        "inward_m": 4999.878809990522,
+        "angle": 4612.721454370725
+      },
+      "first_exit": {
+        "angle": 4616.4874213498515,
+        "turn": 734,
+        "days": 329.94368054048635
+      },
+      "native_outward_events": [
+        {
+          "segment_origin_rad": 4616.4874213498515,
+          "offset_rad": 2.5300019504643046e-13,
+          "seconds_since_segment_start": 3.420929010364697e-07,
+          "angle": 4616.4874213498515,
+          "days": 329.94368054048635,
+          "mass_kg": 1272.2325310397325,
+          "radial_km_s": 1.8480202427172883,
+          "c3_km2_s2": 3.0206440000004777
+        }
+      ],
+      "final_radius_minus_soi_m": 24.987014054202493,
+      "final_radial_velocity": 0.23740469155294627
+    }
+  ],
+  "base_sha256": "a726f9ce797eb38abec67dab9774af6fb544ebdfa818bfbf6872bb1292d8ffa3",
+  "receivers": [
+    {
+      "wet_kg": 3074.5,
+      "dry_kg": 1874.5,
+      "rating_N": 1.822,
+      "dry_margin_kg": 57.08374006864051,
+      "peak_required_N": 1.8219157516653528
+    },
+    {
+      "wet_kg": 3228,
+      "dry_kg": 2028,
+      "rating_N": 1.913,
+      "dry_margin_kg": 0.021568691355241754,
+      "peak_required_N": 1.9128782066598662
+    }
+  ],
+  "thrust_mode": 1.0,
+  "radial_coefficient": 0.9378936945244519,
+  "transverse_coefficient": 0.3469227835863093,
+  "terminal_longitude": 4616.4874213498515,
+  "new_end_longitude": 4616.487421359851,
+  "base": "inputs/interior179.mat",
+  "extension_rad": 1e-08,
+  "minimum_mass_to_first_exit_kg": 1272.2325310397325,
+  "dry_kg": 1235.0,
+  "target_c3": 3.020644
+}

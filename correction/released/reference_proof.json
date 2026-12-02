@@ -1,0 +1,25 @@
+{
+  "witness_sha256": "b477380bf3f6a5aff8314a96da1a3a2fcffc636a4c9617f8f20ed1f56693e408",
+  "radial_cells": 12,
+  "direction_cells": 14,
+  "checked_boxes": 233566,
+  "per_radial_row": [
+    416,
+    524,
+    788,
+    2932,
+    19058,
+    21542,
+    14644,
+    7910,
+    6100,
+    5644,
+    11294,
+    142714
+  ],
+  "normalized_energy_upper_exact": "13046883916536281710214644293220650765149242196958411981/1864240276826456812139800251207975402733568000000000000",
+  "speed_upper_mm_s": 1736935,
+  "initial_margin": 142.76134344537033,
+  "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "seconds": 1.653
+}

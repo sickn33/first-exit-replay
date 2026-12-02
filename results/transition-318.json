@@ -1,0 +1,36 @@
+{
+  "case": "318",
+  "solver": "heyoka polar Taylor",
+  "bits": 192,
+  "tolerance": 1e-25,
+  "heyoka": "7.14.0",
+  "input_sha256": "693708e4b7179247b34f87d594870d28eaf0ef68a39eb367e9c40e71fadb63a9",
+  "rows": [
+    {
+      "command_offset_m": 0,
+      "profile": null,
+      "earth_inward_events": null,
+      "apex": {
+        "time_s": 18031740.150514152,
+        "inward_m": -0.03904458426605433,
+        "angle": 3886.6060685998254
+      },
+      "first_exit": {
+        "angle": 3886.6060636924944,
+        "turn": 618,
+        "days": 208.70055318045434
+      },
+      "native_outward_events": [
+        {
+          "angle": 3886.6060636924944,
+          "days": 208.70055318045434,
+          "mass_kg": 2399.476875882883,
+          "radial_km_s": 6.320065400545443e-06,
+          "c3_km2_s2": -0.7272973984873071
+        }
+      ],
+      "final_radius_minus_soi_m": -0.16494261750820585,
+      "final_radial_velocity": 0.22032844230040227
+    }
+  ]
+}

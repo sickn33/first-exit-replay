@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+.DS_Store
+*.aux
+*.log
+*.out
+*.xdv
+/main.pdf
+/native-inputs/
+/fine-native/

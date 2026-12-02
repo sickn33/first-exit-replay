@@ -1,0 +1,31 @@
+{
+  "title": "First-Exit Verification of Low-Thrust Spirals Near a Grazing Boundary (reproduction artifact)",
+  "description": "<p>Numerical replays of prescribed multi-revolution low-thrust spirals compare first-exit events near a grazing boundary. The included correction reconciles Cases 179 and 318 with the two earlier benchmark releases.</p><p>Executable code is licensed under MIT. The manuscript, data and results are licensed under CC BY 4.0.</p>",
+  "creators": [
+    {
+      "name": "Lucioli, Niccolò",
+      "orcid": "0009-0002-6012-442X"
+    }
+  ],
+  "version": "1.0.0",
+  "keywords": [
+    "astrodynamics",
+    "low-thrust trajectories",
+    "event detection"
+  ],
+  "license": "mit",
+  "upload_type": "software",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24650146",
+      "relation": "references",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.24650147",
+      "relation": "references",
+      "resource_type": "software"
+    }
+  ]
+}

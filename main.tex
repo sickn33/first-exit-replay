@@ -1,0 +1,189 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=22mm,top=20mm,bottom=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype,array,xcolor,titlesec,caption}
+\definecolor{ink}{HTML}{152F41}
+\definecolor{sea}{HTML}{066B70}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={First-Exit Verification of Low-Thrust Spirals Near a Grazing Boundary},pdfauthor={Niccolò Lucioli}]{hyperref}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection.}{.5em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection.}{.5em}{}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{placeins,needspace}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.8}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.8}
+\setlength{\textfloatsep}{13pt plus 2pt minus 3pt}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\setlength{\floatsep}{9pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{2em}
+
+\title{\vspace{-6mm}\sffamily\bfseries\Large First-Exit Verification of Low-Thrust Spirals Near a Grazing Boundary}
+\author{Niccolò Lucioli\\[-1pt]\small \href{https://orcid.org/0009-0002-6012-442X}{ORCID 0009-0002-6012-442X}}
+\date{\small 2 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A simulator can reproduce a terminal radius to within metres and still assign escape to the wrong passage. We examine this failure in a planar two-body benchmark with fixed steering commands. For a flight spanning 3,222 revolutions, a factorial test of integration partition and angular origin changes the terminal discrepancy of MATLAB \texttt{ode113} from about $-315$ m to $-9.16$ m. A polar Taylor calculation in multiprecision and an equinoctial Runge--Kutta replay place the discrepancy near $-9.91$ m. A second flight offers a more consequential test. At its nominal grazing encounter, the multiprecision replay places the apogee 5.03 cm outside the sphere and finds the first outward crossing on day 310.981. Two double-precision polar replays place that apogee inside and report first exit on day 329.942. The two passages fall within the same revolution counted from launch. We bracket the loss of the intermediate crossing for six propagator settings. For two nominal exports, the energy at first exit falls below target. With small steering corrections, both flights reach target energy at their first recorded exit. These findings concern numerical solutions of the archived control histories.
+\end{abstract}
+
+\section{Introduction}
+Let $g(t)=r(t)-R$, with $R$ the prescribed radius of the Earth's sphere of influence in the benchmark. We count the first crossing of $g=0$ from negative to positive. A local maximum that reaches zero and returns inward is an admissible contact. Define clearance $d=R-r_{\rm peak}$, so $d>0$ denotes an interior apogee. Near a nondegenerate maximum, a small positive excess $-d$ produces two roots close in time. A solver may move the maximum below the boundary, or its event locator may miss both roots of a numerically resolved excursion. Measuring $d$ alongside the crossing time distinguishes these mechanisms.
+
+The archived cases use central gravity, variable mass and prescribed steering as a function of unwrapped polar longitude. The application is the departure phase. A claim about first exit therefore depends on the specified sphere and force model. Earlier work supplies positive numerical witnesses, analytic exclusions and control histories \cite{barriers,transfer}. Polynomial root isolation \cite{biscani} addresses missed roots on a computed trajectory. Our experiment measures an upstream error on frozen commands. The propagated apogee can move far enough to eliminate both roots while the reported revolution index stays the same. A separate four-way replay measures the joint effect of angular origin and partition size on the endpoint.
+
+The study makes three contributions.
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+    \item \textbf{Terminal-radius error.} A four-way replay of Case 240 isolates the effects of the angular origin and the integration partition.
+    \item \textbf{Passage selection.} Perturbations of the Case 179 steering command bracket the loss of the early crossing for six propagator settings.
+    \item \textbf{Replacement controls.} For Cases 179 and 318 we check the target energy at the first outward crossing after changing the steering command.
+\end{enumerate}
+
+\section{Dynamics and Replay of Prescribed Controls}
+In the archive's nondimensional units $\mu=1$. Let $v$ be radial speed, $h$ specific angular momentum, $m$ the remaining mass fraction, $A$ the normalized thrust at initial mass, $u$ throttle, and $c$ normalized exhaust velocity. The prescribed radial and transverse direction components $(d_r,d_t)$ are evaluated from the archived Chebyshev coefficients and normalized on each burn. With primes denoting differentiation with respect to longitude and $D=r^2/h$, the replay integrates
+\begin{equation}
+ r'=Dv,\quad v'=h/r-1/h+D A u d_r/m,\quad
+ h'=Dr A u d_t/m,\quad m'=-D A u/c,\quad t'=D .
+\end{equation}
+Table~\ref{tab:inputs} gives the physical inputs. Every full replay starts from $(r,v,h,m,t)=(1,0,1,1,0)$. A restart carries the computed state forward. The control is a function of longitude, so two trajectories can execute the same command at slightly different physical times.
+
+\begin{table}[htbp]
+\centering
+\caption{Benchmark inputs. Each flight starts at 6578.137 km. The prescribed sphere radius rounds to 924646.7934 km in all three exports. $C_3=v_r^2+v_t^2-2\mu/r$ is in km$^2$/s$^2$.}\label{tab:inputs}
+\small\begin{tabular}{lrrrrr}\toprule
+Case & Wet/dry mass (kg) & Thrust (N) & $I_{sp}$ (s) & $C_3$ target & Segments\\\midrule
+179 & 2435/1235 & 1.200 & 3000 & 3.020644 & 5,701\\
+240 & 2153.5/953.5 & 0.236 & 4190 & 0 & 42,486\\
+318 & 3228/2028 & 1.888 & 4190 & 2.560000 & 4,770\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Terminal Radius After 3,222 Revolutions}
+\subsection{Angular Origin and Integration Partitions}
+Case 240 spans 3,222.437 revolutions in the archived trajectory. Its degree-16 steering export contains 42,486 segments. A single powered arc spans more than 20,236 rad. We crossed two choices using the variable-step, variable-order Adams--Bashforth--Moulton solver in MATLAB R2026b \cite{shampine}. A long partition restarts only at throttle changes. A short partition also restarts near each revolution at an existing steering knot. Within either partition the independent variable is the original longitude or longitude measured from the beginning of that partition. We used the same polar equations, \texttt{ode113}, physical initial state, maximum step $0.0125$ rad and requested relative/absolute tolerances $2.3\,10^{-14}/10^{-17}$ in all four runs.
+
+\begin{table}[htbp]
+\centering
+\caption{Signed terminal radius minus the prescribed sphere radius. The largest short interval is 6.50 rad because boundaries follow existing knots.}\label{tab:partition}
+\begin{tabular}{lrrr}\toprule
+Partition & Intervals & Absolute longitude & Local longitude\\\midrule
+\input{tables/table1.tex}
+\end{tabular}
+\end{table}
+
+For the short partitions in Table~\ref{tab:partition}, changing the angular origin moves the terminal radius by 296.27 m. With the absolute clock, the same partition refinement moves it by only 9.72 m. For the long partition the two clocks coincide on the exceptionally long first arc. Under this implementation and step setting, the accuracy gain requires both short intervals and a local clock. The experiment does not identify a unique floating-point operation responsible for the loss.
+
+\subsection{Multiprecision and Equinoctial Reference Solutions}
+We separately integrated the polar equations with the adaptive Taylor method in \textit{heyoka} 7.14.0, using MPFR-backed states and the binary64 coefficients exactly as supplied. We evaluated each polynomial in its local interval and merged adjacent intervals only when their physical commands were identical. The eighth-order DOP853 Runge--Kutta method \cite{hairer} in inertial equinoctial elements \cite{walker} used a different state representation and carried the state from launch. Its diagnostic run inserted knots around the audited apogee by re-expanding the same steering polynomial in binary64. Knot insertion introduces floating-point interpolation error.
+
+\begin{table}[htbp]
+\centering
+\caption{Case 240 refinement. The observable is the radius at the last exported longitude. A negative value means that the spacecraft is still inside at that longitude.}\label{tab:reference}
+\begin{tabular}{lrr}\toprule
+Calculation & Tolerance or maximum step & $r_f-R$ (m)\\\midrule
+\input{tables/table2.tex}
+\end{tabular}
+\end{table}
+
+The refinements in Table~\ref{tab:reference} show that tightening the Taylor tolerance at fixed precision changes the result substantially before it stabilizes. The short, local MATLAB run differs from the refined reference by $+0.750$ m. Its $-9.155$ m discrepancy from the prescribed sphere measures a different quantity. Agreement at the reported digits is empirical convergence; a rigorous error enclosure would require validated integration.
+
+\section{First Exit Near a Grazing Apogee}
+\subsection{Controlled Steering Perturbations}
+Case 179 has an internal apogee followed by a later outward passage. We scaled the four archived steering-angle corrections and terminal-longitude adjustment used for the 5 km interior variant \cite{transfer} by factors $a/5000$, where $a$ takes the seven values in Table~\ref{tab:family} in metres. The perturbation changes the terminal state slightly. Each run uses the resulting prescribed command, with the original sphere fixed. We reused the common prefix up to the first modified segment. The seven input offsets are design labels. We measured the actual peak radius by bracketing the radial-velocity zero.
+
+\begin{table}[htbp]
+\centering
+\caption{Long and short MATLAB integrations use a 0.025 rad maximum step. Here long partitions merge identical constant steering, and short partitions add near-revolution boundaries. The Taylor reference uses local steering intervals.}\label{tab:family}
+\begin{tabular}{rrrrr}\toprule
+Offset & Reference $d$ & \texttt{ode113} long $d$ & \texttt{ode113} short $d$ & Reference exit\\
+(m) & (m) & (m) & (m) & (days)\\\midrule
+\input{tables/table3.tex}
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth]{passages.pdf}
+\caption{First outward crossing reported on each command. Horizontal marker offsets separate methods at the same setting. The two MATLAB replays select the later passage on the nominal command.}\label{fig:passages}
+\end{figure}
+Figure~\ref{fig:passages} shows which integrations select the early passage.
+
+Across the seven commands, the largest difference in peak clearance between Taylor runs at 128 bits ($10^{-23}$ tolerance) and 256 bits ($10^{-30}$) is below $2\,10^{-10}$ m. This comparison shares equations, coefficients and software. A separate 192-bit run using Taylor polynomial event detection throughout propagation \cite{biscani} recovers the first crossing times obtained by bracketing the apogee and locating the outward root. Equinoctial DOP853 at both tested step sizes agrees on early versus late passage for all seven controls.
+
+\subsection{Bracketing the Loss of the First Crossing}
+Near a nondegenerate apogee at $t_p$, write $\varepsilon=r(t_p)-R$ and $\kappa=-\ddot r(t_p)>0$. Taylor expansion in physical time gives
+\begin{equation}
+g(t)=\varepsilon-\tfrac12\kappa(t-t_p)^2+O(|t-t_p|^3).
+\end{equation}
+For small $\varepsilon>0$ the two roots are separated by approximately $2\sqrt{2\varepsilon/\kappa}$. A negative computed maximum removes the excursion from that numerical trajectory even if its event locator finds every root. On the nominal command the 192-bit reference crosses outward 9.506 s before apogee. Figure~\ref{fig:apogee} evaluates the propagated states around that peak.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.98\linewidth]{apogee.pdf}
+\caption{Radius relative to the sphere. Each clock is centered on its own apogee. The right panel enlarges the boundary region. Taylor (1) and (2) use binary64 tolerances $10^{-14}$ and $2\,10^{-14}$. MPFR and DOP853 nearly overlap.}\label{fig:apogee}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Sampled brackets for loss of the early excursion. $g_p$ is the measured peak excess. Every left endpoint has an early exit. At the right endpoint, \emph{late} denotes a later outward crossing and \emph{none} denotes no crossing before the end of the command.}\label{tab:brackets}
+\small\begin{tabular}{lrrrrl}\toprule
+Setting & $a_-$ (m) & $a_+$ (m) & $g_p(a_-)$ (mm) & $g_p(a_+)$ (mm) & At $a_+$\\\midrule
+\input{tables/table5.tex}
+\end{tabular}
+\end{table}
+
+The right endpoint of the MPFR bracket in Table~\ref{tab:brackets} places the computed peak 0.13 mm inside. The perturbed export also stops short at its terminal longitude. MATLAB allows a final command hold when needed, as in the released replay. The sign of the preceding apogee is independent of that convention. The brackets describe pairs of tested commands. Uniqueness of a transition throughout each interval would require a monotonicity argument. The nominal label $a=0$ identifies a stored command and carries no exact tangency condition.
+
+\section{First-Exit Witnesses for the Archived Flights}
+\subsection{Nominal Controls}
+For the unperturbed steering export, the Taylor solution reaches 5.03 cm beyond the sphere on the intermediate passage. The equinoctial replay finds an excess of approximately 5.1 cm. Both polar \texttt{ode113} settings put this apogee inside the sphere. Their event locators therefore encounter a different numerical trajectory, and their first outward crossing occurs approximately 18.961 days later. The reference crosses at longitude 4612.72146 rad, whereas the short-partition MATLAB calculation reports 4616.48974 rad. Both have zero-based revolution index 734. An audit that records only the revolution number would miss the discrepancy.
+
+\begin{table}[htbp]
+\centering
+\caption{A dash denotes no crossing recorded within the exported interval. The interior run ended 0.00063 m inside the sphere with positive radial velocity. Times refer to the first outward root.}\label{tab:passages}
+\small\begin{tabular}{llrr}\toprule
+Control & Method or setting & Inward clearance (m) & First exit (day)\\\midrule
+\input{tables/table4.tex}
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:passages} compares the exits for the archived controls. Hash prefixes identify their bytes in the manifest, which gives the full SHA-256 digests.
+
+\textbf{179 nominal (\texttt{46c203014a6c}).} Section 5 of \cite{barriers} and the physical counterexample in Section 3, Table~1 of \cite{transfer} use terminal or grazing checks on this flight. At its first outward crossing the original export has $C_3=-0.737940$ km$^2$/s$^2$. Its later endpoint energy cannot establish the positive target at that earlier exit.
+
+\textbf{318 nominal (\texttt{693708e4b717}).} The Case 318/319 analysis in Section 6 of \cite{barriers} describes an intermediate tangency and a 1.600 km/s escape. The frozen command crosses on day 208.70055 at $C_3=-0.727297$ km$^2$/s$^2$. The later endpoint cited for this case belongs to a different passage. These are corrections to positive-control evidence. The barrier for Case 319 follows from a separate calculation.
+
+\textbf{240 nominal (\texttt{b32a4e18a54e}).} The radius audit quantifies the discrepancy at the exported endpoint. Whether this configuration meets its target at first exit requires a separate event calculation.
+
+\subsection{Replacement Controls With Positive Clearance}
+For the archived interior 179 variant (\texttt{a726f9ce797e}), the 192-bit replay finds $d=4999.87881$ m. Its endpoint lies 0.000632 m inside the sphere. We extended the export by $10^{-8}$ rad at full throttle, holding the final radial and transverse steering components fixed in the rotating frame. Polynomial event detection throughout propagation records one outward sphere crossing and zero downward Earth-surface crossings. The crossing occurs $0.3421\,\mu$s after the original endpoint, an increment of $2.5300\,10^{-13}$ rad measured on the local clock. At first exit on day 329.94368054 the source has $v_r=1.848020$ km/s, $C_3=3.02064400000048$ km$^2$/s$^2$ and mass $1272.232531$ kg. Mass decreases throughout the burn, leaving $37.232531$ kg above dry mass at the crossing.
+
+Applying Proposition 3 of \cite{transfer} to this extended flight gives $m_A=m_{0,A}f^{3000/4190}$ with $f=m_B/2435$. The required thrust is proportional to $f^{3000/4190-1}$, so the peak occurs at exit. For the 1.913 N receiver the peak is 1.91287821 N and the dry-mass margin is 0.021569 kg. For the 1.822 N receiver the corresponding values are 1.82191575 N and 57.083740 kg. This checks the constructive side of the bracket in Section 4 of \cite{transfer}. The 21.57 g reserve quantifies numerical feasibility in this mass model. The exclusion side relies on the separate barrier in \cite{barriers}.
+
+For Case 318 we constructed a replacement command. Four constant rotations applied to prescribed steering windows and a free terminal longitude fit a 50 m interior margin, a 1 m terminal excess and the terminal energy target. The equinoctial fit reuses a prefix ending before the first change. The final polar replay starts at launch. Its measured apogee lies 50.00025 m inside. The only outward crossing is on day 228.67522865 with $C_3=2.55999999824$ km$^2$/s$^2$, $v_r=1.715088$ km/s and 292.17914 kg above dry mass. The replay detects no Earth-surface entry. Equinoctial replays at both step sizes agree on the exit and on the interior margin to 0.3 mm. The supplement supplies this command and its fit. The crossing energy differs from target by $-1.76\,10^{-9}$ km$^2$/s$^2$, within the published $10^{-6}$ acceptance tolerance. The construction provides a numerical feasibility witness at that tolerance. Extremality of the replacement is a separate question.
+
+\section{Scope, Limitations, and Reproducibility}
+The joint correction to \cite{barriers,transfer}, included with the supplement, identifies the 135 inherited positive records and the two replacements. Recomputing the 1,233 hardware predicates gives the published counts. The two corrected commands support physical feasibility at the stated tolerance. Their PMP status remains open.
+
+A strict first-exit record should identify the command, the largest preceding apogee, and the time, longitude, energy and radial velocity at the first outward crossing. The terminal state alone misses the failure in both original exports.
+
+The supplement contains all five steering exports, Python and MATLAB drivers, input hashes, crossing records, and the scripts that produce the tables and figures. The proposed reference is numerical. The archived input precision sets the definition of the replay and limits any inference about an underlying optimizer trajectory.
+
+\FloatBarrier
+\begingroup\small
+\paragraph*{AI Disclosure.}
+AI tools assisted in preparing the analysis code, numerical comparisons and manuscript text. The supplement supplies the inputs and executable checks.
+
+\Needspace{7\baselineskip}
+\begin{thebibliography}{6}\setlength{\itemsep}{2pt}
+\bibitem{barriers} N. Lucioli. \textit{Computer-Assisted Barrier Certificates for Certified Non-Reachability in Low-Thrust Orbital Escape}. Reproduction artifact v1.0.0, 2026. \href{https://zenodo.org/records/24650146}{doi:10.5281/zenodo.24650146}.
+\bibitem{transfer} N. Lucioli. \textit{Transferring Low-Thrust Reachability Bounds and Trajectory Feasibility Across Spacecraft Designs}. Reproduction artifact v1.0.0, 2026. \href{https://zenodo.org/records/24650147}{doi:10.5281/zenodo.24650147}.
+\bibitem{biscani} F. Biscani and D. Izzo. \textit{Reliable event detection for Taylor methods in astrodynamics}. MNRAS 513(4), 4833--4844 (2022). \href{https://doi.org/10.1093/mnras/stac1092}{doi:10.1093/mnras/stac1092}.
+\bibitem{shampine} L. F. Shampine and M. W. Reichelt. The MATLAB ODE Suite. \textit{SIAM J. Sci. Comput.} 18, 1--22 (1997). \href{https://doi.org/10.1137/S1064827594276424}{doi:10.1137/S1064827594276424}. See also the \href{https://www.mathworks.com/help/matlab/ref/ode113.html}{MathWorks ode113 documentation}.
+\bibitem{hairer} E. Hairer, S. P. Nørsett and G. Wanner. \textit{Solving Ordinary Differential Equations I: Nonstiff Problems}, 2nd ed., Springer (1993). \href{https://www.unige.ch/~hairer/software.html}{DOP853 implementation and method description}.
+\bibitem{walker} M. J. H. Walker, B. Ireland and J. Owens. A set of modified equinoctial orbit elements. \textit{Celestial Mechanics} 36, 409--419 (1985). \href{https://doi.org/10.1007/BF01227493}{doi:10.1007/BF01227493}. M. J. H. Walker, erratum, \textit{Celestial Mechanics} 38(4), 391--392 (1986). \href{https://doi.org/10.1007/BF01238929}{doi:10.1007/BF01238929}.
+\end{thebibliography}
+\endgroup
+
+\end{document}
